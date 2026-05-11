@@ -1,0 +1,248 @@
+/* ================== Marka Kartları ================== */
+.bc-cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  justify-content: center;
+  max-width: 900px;
+  margin: 8px auto 18px;
+  
+}
+
+
+
+
+.bc-card {
+  position: relative;
+  width: 190px;
+  height: 120px;
+  border-radius: 12px;
+  border: 2px solid transparent;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+  cursor: pointer;
+  overflow: hidden;
+  transition: all 0.25s ease;
+}
+
+/* Hafif kararma efekti */
+.bc-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.15),
+    rgba(0, 0, 0, 0.55)
+  );
+  z-index: 0;
+}
+
+.bc-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.12);
+}
+
+.bc-card.is-active {
+  border-color: #3b82f6;
+  transform: scale(1.03);
+
+}
+
+/* Metin katmanı */
+.bc-card__title,
+.bc-card__name,
+.bc-card__count {
+  position: relative;
+  z-index: 1;
+  color: #fff;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.45);
+}
+
+.bc-card__title {
+  text-align: center;
+  font-size: 18px;
+  font-weight: 700;
+  margin-top: 24px;
+}
+
+.bc-card__name {
+  position: absolute;
+  left: 14px;
+  bottom: 28px;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.bc-card__count {
+  position: absolute;
+  left: 14px;
+  bottom: 8px;
+  font-size: 13px;
+  opacity: 0.9;
+  letter-spacing: 0.2px;
+}
+
+
+/* ================== Sağdan Açılan Panel (shell) ================== */
+.pd-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(17, 24, 39, 0.45);
+  backdrop-filter: blur(2px);
+  z-index: 1000;
+  display: flex;
+  justify-content: flex-end;
+  align-items: stretch;
+}
+
+.pd-panel {
+  width: 640px;
+  max-width: 92vw;
+  height: 100%;
+  background: #fff;
+  border-top-left-radius: 16px;
+  border-bottom-left-radius: 16px;
+  box-shadow: -10px 0 30px rgba(0, 0, 0, 0.15);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: slideIn 0.3s ease forwards;
+}
+
+@keyframes slideIn {
+  from { transform: translateX(100%); }
+  to   { transform: translateX(0); }
+}
+
+.pd-scroll {
+  overflow: auto;
+  padding: 28px 28px 20px;
+}
+
+/* Panel alt butonları */
+.pd-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  border-top: 1px solid #e5e7eb;
+  padding: 14px 20px;
+  background: #fff;
+}
+
+.pd-btn {
+  border-radius: 10px;
+  font-weight: 600;
+  padding: 10px 16px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.pd-btn--ghost {
+  background: #fff;
+  border: 1px solid #d1d5db;
+  color: #111827;
+}
+.pd-btn--ghost:hover { background: #f3f4f6; }
+
+.pd-btn--primary {
+  background: #1d4ed8;
+  color: #fff;
+  border: none;
+}
+.pd-btn--primary:hover { filter: brightness(1.05); }
+
+
+/* ================== Panel İçerik (başlıklar, listeler, tablo) ================== */
+
+/* Üst başlık bloğu */
+.pd-header { margin-bottom: 16px; }
+.pd-meta {
+  font-size: 14px;
+  color: #6b7280;
+  margin-bottom: 6px;
+}
+.pd-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: #111827;
+  line-height: 1.3;
+  margin: 0;
+}
+
+/* Bölüm başlıkları */
+.pd-section { margin-top: 24px; }
+.pd-section h2 {
+  font-size: 16px;
+  font-weight: 700;
+  color: #1f2937;
+  margin: 0 0 8px 0;
+}
+
+/* Madde işaretli listeler */
+.pd-list {
+  margin: 0;
+  padding-left: 18px;
+  color: #374151;
+}
+.pd-list li {
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+/* Tablo (Temel Bilgiler + Teknik Özellikler) */
+.pd-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  color: #374151;
+  background: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,.05);
+}
+
+.pd-table thead th {
+  text-align: left;
+  background: #f9fafb;
+  border-bottom: 1px solid #e5e7eb;
+  padding: 10px 12px;
+  font-weight: 600;
+  color: #111827;
+}
+
+.pd-table tbody td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #f3f4f6;
+  vertical-align: top;
+}
+
+/* Zebra satır */
+.pd-table tbody tr:nth-child(odd) td {
+  background: #fcfcfd;
+}
+
+/* Hover */
+.pd-table tbody tr:hover td {
+  background: #f7f9fc;
+}
+
+/* “Birim” gibi dar sütunlar için yardımcı sınıf */
+.pd-col-unit {
+  width: 120px;
+  white-space: nowrap;
+  text-align: right;
+  color: #6b7280;
+}
+
+
+
+
+/* Daha küçük ekranlarda panel genişliği */
+@media (max-width: 768px) {
+  .pd-panel { width: 100%; border-radius: 0; }
+  .pd-title { font-size: 20px; }
+  .pd-section h2 { font-size: 15px; }
+}

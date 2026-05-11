@@ -1,0 +1,220 @@
+/* === Arka plan (blur + saydam overlay) === */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(3px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+}
+
+/* === Pencere (modal kutu) === */
+.modal-container {
+  background: #fff;
+  width: 400px;
+  height: 350px;
+  border-radius: 12px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+  animation: fadeIn 0.25s ease-in-out;
+  font-family: "Inter", sans-serif;
+}
+
+/* === Üst başlık alanı === */
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 18px;
+  border-bottom: 1px solid #eee;
+  font-weight: 600;
+  color: #333;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  color: #666;
+  font-size: 30px;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+
+
+/* === İçerik alanı === */
+.modal-content {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #f8f8f8;
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 15px;
+  transition: background 0.2s ease;
+}
+
+.contact-item:hover {
+  background: #f0f0f0;
+}
+
+.contact-item .icon {
+  font-size: 18px;
+}
+
+.contact-item a {
+  text-decoration: none;
+  color: #333;
+}
+
+/* === Çalışma saatleri === */
+.working-hours {
+  font-size: 13px;
+  color: #888;
+  margin-top: 4px;
+  text-align: left;
+}
+
+/* === Açma butonu (tek başına kullanım için) === */
+.open-modal-btn {
+  background: #2563eb;
+  color: #fff;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 15px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.open-modal-btn:hover {
+  background: #1e4fd7;
+}
+
+/* === Animasyon === */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media screen and (max-width: 992px) {
+  .modal-container {
+    width: 60%;
+    height: auto;
+    max-height: 80%;
+  }
+
+  .modal-content {
+    padding: 16px;
+    gap: 12px;
+  }
+
+  .contact-item {
+    font-size: 14px;
+    padding: 8px 10px;
+  }
+}
+
+/* Mobil görünüm (768px altı) */
+@media screen and (max-width: 768px) {
+  .modal-container {
+    width: 60%;
+    height: auto;
+    max-height: 85%;
+    border-radius: 10px;
+  }
+
+  .modal-header {
+    padding: 12px 14px;
+    font-size: 15px;
+  }
+
+  .modal-content {
+    padding: 14px;
+    gap: 10px;
+  }
+
+  .contact-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    font-size: 14px;
+    padding: 10px;
+  }
+
+  .contact-item .icon {
+    font-size: 16px;
+  }
+
+  .working-hours {
+    font-size: 12px;
+    text-align: center;
+  }
+}
+
+/* Küçük telefonlar (480px altı) */
+@media screen and (max-width: 480px) {
+  .modal-container {
+    width: 70%;
+    height: auto;
+    border-radius: 8px;
+    
+    
+  }
+
+  .modal-header {
+    font-size: 14px;
+  }
+
+  .contact-item {
+    font-size: 13px;
+    padding: 8px;
+  }
+
+  .working-hours {
+    font-size: 11px;
+  }
+
+
+}
+
+/* === Sayfa genelinde yana kaymayı engelle === */
+html, body {
+  overflow-x: hidden !important;
+  width: 100%;
+  max-width: 100%;
+}
+
+/* Modal açıkken de sadece dikey scroll kalsın */
+body.modal-open {
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  position: relative;
+}
+
+
+
+
+
+
+
+
+  

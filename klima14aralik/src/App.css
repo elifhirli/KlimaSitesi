@@ -1,0 +1,67 @@
+/* ---------- GLOBAL YÜKSEKLİK ---------- */
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+/* ---------- ANA KABUK: .App ---------- */
+.App {
+  min-height: 100%;          /* sayfa boyu en az ekran kadar olsun */
+  display: flex;
+  flex-direction: column;    /* üstten alta: main + footer */
+  text-align: center;
+}
+
+/* .App içindeki main içeriği esner, footer'ı aşağı iter */
+.App > main {
+  flex: 1;
+}
+
+/* ---------- FOOTER ---------- */
+.footer {
+  background-color: #0c1429;
+  color: white;
+  padding: 40px 60px;
+  font-family: "Poppins", sans-serif;
+  margin-top: auto;          /* flex-column içinde alta yapışsin */
+}
+
+/* Aşağıdakiler istersen dursun, istersen silebilirsin;
+   sticky footer ile alakası yok, CRA demo stilleri */
+
+.App-logo {
+  height: 40vmin;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .App-logo {
+    animation: App-logo-spin infinite 20s linear;
+  }
+}
+
+.App-header {
+  background-color: #282c34;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: calc(10px + 2vmin);
+  color: white;
+}
+
+.App-link {
+  color: #61dafb;
+}
+
+@keyframes App-logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}

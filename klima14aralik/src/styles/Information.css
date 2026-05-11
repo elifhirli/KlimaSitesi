@@ -1,0 +1,141 @@
+/* Sayfa arka planı */
+.info-page {
+  max-width: 1200px;
+  margin: 0px auto;
+  padding: 40px 24px 60px;
+ 
+}
+
+/* Breadcrumb */
+.info-breadcrumb {
+  font-size: 13px;
+  color: #6b7280;
+  margin-bottom: 24px;
+}
+
+/* Ana layout: sol resim, sağ bilgi */
+.info-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 40px;
+}
+
+/* Sol: resim alanı */
+.info-image {
+  background: #f9fafb;
+  border-radius: 16px;
+  padding: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  
+}
+
+.info-image img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Sağ: içerik */
+.info-content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.info-title {
+  font-size: 26px;
+  font-weight: 700;
+  color: #111827;
+  margin: 0px;
+
+}
+
+/* Üstteki Marka / Ürün kodu / Stok bilgileri */
+.info-meta {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px 24px;
+  margin: 8px 0 8px;
+
+}
+
+.info-meta dt {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #9ca3af;
+}
+
+.info-meta dd {
+  margin: 2px 0 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #111827;
+}
+
+/* Açıklama */
+.info-description {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #4b5563;
+}
+
+/* Fiyat */
+.info-price {
+  font-size: 28px;
+  font-weight: 800;
+  color: #e11d48;
+  margin-top: 8px;
+}
+
+/* Butonlar */
+.info-actions {
+  margin-top: 16px;
+  display: flex;
+  gap: 12px;
+}
+
+.info-btn {
+  border-radius: 999px;
+  padding: 10px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.info-btn--primary {
+  background-color: #1a0f42;
+  color: #ffffff;
+}
+
+.info-btn--primary:hover {
+  background-color: #1a0f42;
+}
+
+.info-btn--ghost {
+  background-color: #ffffff;
+  color: #111827;
+  border: 1px solid #e5e7eb;
+}
+
+.info-btn--ghost:hover {
+  background-color: #f9fafb;
+}
+
+/* Mobil uyum */
+@media (max-width: 900px) {
+  .info-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .info-meta {
+    grid-template-columns: 1fr;
+  }
+}
